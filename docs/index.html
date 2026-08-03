@@ -60,25 +60,39 @@
 <section id="abstract" class="text-block">
   <h2>Abstract</h2>
   <p>
-    High-quality labeled data is essential for training robust machine
-    learning models, yet obtaining annotations at scale remains expensive.
-    AI-assisted annotation has therefore become standard in large-scale
-    labeling workflows. However, in tasks where model predictions carry
-    two independent components, a class label and spatial boundaries, a
-    model may classify an object with high confidence while mislocalizing
-    it. Existing AI-assisted workflows offer annotators no signal about
-    where spatial errors are most likely. Without such guidance, humans
-    may systematically underinspect subtly misplaced boxes.
+    AI-assisted annotation has turned large-scale labeling into a review
+    task. Instead of annotating from scratch, humans inspect
+    model-generated predictions and decide, object by object, where to
+    direct their bounded attention. Lacking any signal of where a
+    prediction is actually unreliable, annotators tend to focus on
+    objects that stand out visually. This creates a challenge for object
+    detection, where slightly misaligned bounding boxes can appear almost
+    identical to accurate ones, even when the model is highly uncertain
+    about the object's true boundaries. Furthermore, a detector can be
+    confident about an object's class while being uncertain about its
+    boundaries. Existing work uses model uncertainty to decide which
+    images reach an annotator and to signal confidence in an object's
+    class. However, it does not address how attention should be
+    allocated <em>within</em> an already labeled image to ensure accurate
+    object localization.
   </p>
   <p>
-    We address this by studying the effect of visualizing spatial
-    uncertainty via a purpose-built interface. In a controlled study with
-    120 participants, those receiving uncertainty cues achieve higher
-    label quality while being faster overall. A box-level analysis
-    confirms that the cues redirect annotator effort toward
-    high-uncertainty predictions and away from well-localized boxes.
-    These findings establish localization uncertainty as a lever to
-    improve human-in-the-loop annotation.
+    We surface a detector's localization uncertainty in an AI-assisted
+    annotation interface as a color-coded visual cue and explore its
+    effects on annotators. In a randomized controlled study, 120
+    participants completed 1,800 annotation trials on autonomous-driving
+    images. A box-level analysis shows that the cue successfully
+    reallocates effort. Participants focus their edits on the model's
+    least reliable boxes, reversing the pattern observed in the unguided
+    baseline, where annotators disproportionately adjust boxes that are
+    already well-placed. This reallocation improves both outcomes at
+    once, raising label quality by 0.70 points of mIoU while making
+    annotators 7.2% faster, with improvements concentrated on harder
+    images and no measurable increase in cognitive load. Localization
+    uncertainty is thus an effective interaction design lever wherever
+    bounded human attention must be allocated across model outputs whose
+    errors carry no perceptual signal. Code is available at
+    <a href="https://mos-ks.github.io/MUHA/">https://mos-ks.github.io/MUHA/</a>.
   </p>
 </section>
 
