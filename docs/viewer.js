@@ -231,12 +231,12 @@ function bindUi() {
     });
   });
 
-  $("#copy-bib").addEventListener("click", async (e) => {
+  $("#copy-bib")?.addEventListener("click", async (e) => {
     const bib = $(".bib code").innerText;
     try {
       await navigator.clipboard.writeText(bib);
       const original = e.target.textContent;
-      e.target.textContent = "Copied ✓";
+      e.target.textContent = "Copied";
       setTimeout(() => { e.target.textContent = original; }, 1500);
     } catch {
       e.target.textContent = "Copy failed";
