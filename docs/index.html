@@ -10,58 +10,54 @@
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<meta name="color-scheme" content="light dark" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
 <header class="hero">
-  <div class="hero-inner">
-    <div class="venue">Under review &middot; 2026</div>
-    <h1>
-      From Model Uncertainty to Human Attention:<br />
-      <span class="accent">Localization-Aware Visual Cues for Scalable Annotation Review</span>
-    </h1>
-    <ol class="authors">
-      <li>Moussa Kassem Sbeyti<sup>1,&dagger;</sup></li>
-      <li>Joshua Holstein<sup>2,&dagger;</sup></li>
-      <li>Philipp Spitzer<sup>2</sup></li>
-      <li>Nadja Klein<sup>1</sup></li>
-      <li>Gerhard Satzger<sup>2</sup></li>
-    </ol>
-    <p class="affiliation">
-      <sup>1</sup>Scientific Computing Center, Karlsruhe Institute of Technology &nbsp;·&nbsp;
-      <sup>2</sup>Institute for Information Systems, Karlsruhe Institute of Technology<br />
-      <sup>&dagger;</sup>Equal contribution. Authors are permitted to list their name first.
-    </p>
+  <p class="venue">Under review &middot; 2026</p>
+  <h1>
+    From Model Uncertainty to Human Attention:
+    <span class="subtitle">Localization-Aware Visual Cues for Scalable Annotation Review</span>
+  </h1>
+  <ol class="authors">
+    <li>Moussa Kassem Sbeyti<sup>1,&dagger;</sup></li>
+    <li>Joshua Holstein<sup>2,&dagger;</sup></li>
+    <li>Philipp Spitzer<sup>2</sup></li>
+    <li>Nadja Klein<sup>1</sup></li>
+    <li>Gerhard Satzger<sup>2</sup></li>
+  </ol>
+  <p class="affiliation">
+    <sup>1</sup>Scientific Computing Center, Karlsruhe Institute of Technology &nbsp;&middot;&nbsp;
+    <sup>2</sup>Institute for Information Systems, Karlsruhe Institute of Technology &nbsp;&middot;&nbsp;
+    <sup>&dagger;</sup>Equal contribution. Authors are permitted to list their name first.
+  </p>
 
-    <nav class="cta">
-      <a class="btn primary" href="#paper">Paper&nbsp;·&nbsp;PDF</a>
-      <a class="btn" href="#viewer">Interactive viewer</a>
-      <a class="btn" id="repo-link" href="#" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.34c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.81.06 1.24.83 1.24.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82A7.69 7.69 0 0 1 8 4.78c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.96.29.25.54.74.54 1.49v2.21c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        Code on GitHub
-      </a>
-    </nav>
+  <nav class="cta" aria-label="Page sections">
+    <a class="btn primary" href="#viewer">Interactive viewer</a>
+    <a class="btn" id="repo-link" href="#" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.34c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.81.06 1.24.83 1.24.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82A7.69 7.69 0 0 1 8 4.78c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.96.29.25.54.74.54 1.49v2.21c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      Code and data
+    </a>
+    <a class="btn" href="#citation">Cite</a>
+  </nav>
 
-    <div class="tldr">
-      <strong>TL;DR.</strong> Showing a detector's per-box <em>localization</em>
-      uncertainty as a color-coded border helps annotators decide which boxes
-      to correct. Across 120 participants and 1,800 trials, the cue cut
-      annotation time by <strong>7.2%</strong> and raised label quality by
-      <strong>0.70 mIoU points</strong>. Annotators edited fewer
-      low-uncertainty boxes and degraded fewer accurate ones (17.8% vs. 25.0%
-      without the cue).
-    </div>
-  </div>
+  <dl class="results" aria-label="Key results">
+    <div><dt>7.2%</dt><dd>less annotation time with the cue</dd></div>
+    <div><dt>+0.70</dt><dd>mIoU points in label quality</dd></div>
+    <div><dt>17.8% <span>vs.</span> 25.0%</dt><dd>accurate boxes degraded, with and without the cue</dd></div>
+    <div><dt>120</dt><dd>participants in a randomized study, 1,800 annotation trials</dd></div>
+  </dl>
 </header>
 
 <main>
 
-<section id="abstract" class="text-block">
-  <h2>Abstract</h2>
-  <p>
-    AI-assisted annotation has turned large-scale labeling into a review
+<section id="abstract" class="section">
+  <header class="section-head"><h2>Abstract</h2></header>
+  <div class="section-body">
+    <p class="abstract">AI-assisted annotation has turned large-scale labeling into a review
     task, in which annotators inspect a detector's predictions and decide
     which ones to correct instead of drawing boxes from scratch. In object
     detection, a box can be misplaced even when the detector is confident
@@ -77,22 +73,20 @@
     and they increased label quality by degrading fewer accurate boxes
     (17.8% vs. 25.0% without the cue). Localization uncertainty thus makes
     the review of object-detection annotations faster and protects accurate
-    boxes from unwarranted edits.
-    Code is available at
-    <a href="https://mos-ks.github.io/MUHA/">https://mos-ks.github.io/MUHA/</a>.
-  </p>
+    boxes from unwarranted edits.</p>
+  </div>
 </section>
 
-<section id="viewer" class="viewer-section">
-  <div class="viewer-header">
+<section id="viewer" class="section viewer-section">
+  <header class="section-head">
     <h2>Interactive viewer</h2>
-    <p>
-      Step through the 97 KITTI images used in the experiment and compare
-      the three annotation layers reported in the paper. Toggle layers on
-      or off, jump between difficulty bins, or use the
-      <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> keys to navigate.
-    </p>
-  </div>
+  </header>
+  <div class="section-body">
+  <p class="lede">
+    Step through the 97 KITTI images used in the experiment and compare the
+    three annotation layers reported in the paper. Toggle layers, filter by
+    difficulty, or use the <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> keys.
+  </p>
 
   <div class="viewer-card">
     <div class="viewer-toolbar">
@@ -115,7 +109,7 @@
         <label class="toggle uncertainty-toggle">
           <input type="checkbox" id="color-by-uncertainty" />
           <span class="swatch unc-swatch"></span>
-          Colour predictions by uncertainty
+          Color by uncertainty
         </label>
       </div>
 
@@ -145,20 +139,19 @@
   <details class="legend-details">
     <summary>What am I looking at?</summary>
     <ul>
-      <li><span class="dot kitti"></span> <strong>Original KITTI labels</strong> are the boxes that ship with the dataset. They are sometimes imprecise, missing for occluded/distant objects, or mis-labelled.</li>
-      <li><span class="dot predictions"></span> <strong>Detector predictions</strong> come from the probabilistic EfficientDet-D0 model. Toggle <em>“Colour by uncertainty”</em> to map the per-coordinate aleatoric localization uncertainty onto the box border (blue = certain, red = uncertain).</li>
-      <li><span class="dot relabeled"></span> <strong>Re-annotated ground truth</strong> is the gold standard produced by three of the authors. Each re-labelled one third of the images, and the other two checked and corrected those labels. Of the 566 original boxes, it adjusts 494, removes 41 erroneous ones and adds 430 missed annotations, for 955 boxes in total.</li>
+      <li><span class="dot kitti"></span> <strong>Original KITTI labels</strong> are the boxes that ship with the dataset. They are sometimes imprecise, missing for occluded or distant objects, or mislabeled.</li>
+      <li><span class="dot predictions"></span> <strong>Detector predictions</strong> come from the probabilistic EfficientDet-D0 model. Turn on <em>Color by uncertainty</em> to map the per-coordinate aleatoric localization uncertainty onto the box border (blue = certain, red = uncertain).</li>
+      <li><span class="dot relabeled"></span> <strong>Re-annotated ground truth</strong> is the gold standard produced by three of the authors. Each relabeled one third of the images, and the other two checked and corrected those labels. Of the 566 original boxes, it adjusts 494, removes 41 erroneous ones and adds 430 missed annotations, for 955 boxes in total.</li>
     </ul>
   </details>
+  </div>
 </section>
 
-<section id="paper" class="text-block paper-block">
-  <h2>Paper</h2>
-  <p>
-    A pre-print PDF will be linked here once available. In the meantime
-    please use the BibTeX entry below.
-  </p>
-  <pre class="bib"><code>@unpublished{KaSbHoSpNaSa2026,
+<section id="citation" class="section">
+  <header class="section-head"><h2>Citation</h2></header>
+  <div class="section-body">
+    <p class="lede">The paper is under review. A preprint will be linked here once it is available.</p>
+    <pre class="bib"><code>@unpublished{KaSbHoSpNaSa2026,
   title  = {From Model Uncertainty to Human Attention:
             Localization-Aware Visual Cues for Scalable Annotation Review},
   author = {Kassem Sbeyti, Moussa and Holstein, Joshua and Spitzer, Philipp
@@ -166,50 +159,53 @@
   note   = {Manuscript under review},
   year   = {2026}
 }</code></pre>
-  <button class="btn copy-bib" id="copy-bib">Copy BibTeX</button>
+    <button class="btn copy-bib" id="copy-bib">Copy BibTeX</button>
+  </div>
 </section>
 
-<section class="text-block">
-  <h2>Data &amp; code</h2>
-  <ul class="resources">
-    <li>
-      <strong>Labeling tool:</strong> the Streamlit app that participants
-      used in the study, with a <code>relabel</code> mode used by
-      three of the authors to produce the re-annotated ground truth.
-      <a id="repo-link-2" href="#" target="_blank" rel="noopener">View on GitHub →</a>
-    </li>
-    <li>
-      <strong>Detector predictions</strong> with per-coordinate aleatoric
-      localization uncertainty (<code>data/detector_predictions.txt</code>).
-    </li>
-    <li>
-      <strong>Re-annotated ground truth</strong> covering the experimental
-      image pool (<code>data/relabeled_ground_truth/</code>).
-    </li>
-    <li>
-      <strong>Difficulty bins</strong> stratifying the candidate pool by
-      mean per-image localization uncertainty
-      (<code>data/{low,mid,high}_uncertainty.txt</code>).
-    </li>
-  </ul>
-  <p class="footnote">
-    The KITTI subset shipped with this repository is redistributed under
-    the <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>
-    license. For commercial use, please obtain the data directly from the
-    <a href="https://www.cvlibs.net/datasets/kitti">KITTI website</a>. See
-    <code>LICENSE-DATA.md</code> in the repository for the full attribution.
-  </p>
+<section id="data" class="section">
+  <header class="section-head"><h2>Data and code</h2></header>
+  <div class="section-body">
+    <dl class="resources">
+      <div>
+        <dt>Labeling tool</dt>
+        <dd>The Streamlit app that participants used in the study, with a <code>relabel</code> mode used by three of the authors to produce the re-annotated ground truth (<code>label.py</code>).</dd>
+      </div>
+      <div>
+        <dt>Detector predictions</dt>
+        <dd>Probabilistic EfficientDet-D0 boxes with per-coordinate aleatoric localization uncertainty (<code>data/detector_predictions.txt</code>).</dd>
+      </div>
+      <div>
+        <dt>Re-annotated ground truth</dt>
+        <dd>955 boxes for the 97 experimental images in KITTI format (<code>data/relabeled_ground_truth/</code>).</dd>
+      </div>
+      <div>
+        <dt>Difficulty bins</dt>
+        <dd>Images grouped by mean per-image localization uncertainty (<code>data/{low,mid,high}_uncertainty.txt</code>).</dd>
+      </div>
+      <div>
+        <dt>Statistical analysis</dt>
+        <dd>R code and trial-level and box-level study data (<code>analysis/</code>).</dd>
+      </div>
+    </dl>
+    <p class="footnote">
+      The KITTI subset shipped with the repository is redistributed under the
+      <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>
+      license. For commercial use, obtain the data from the
+      <a href="https://www.cvlibs.net/datasets/kitti">KITTI website</a>. See
+      <code>LICENSE-DATA.md</code> in the repository for the full attribution.
+    </p>
+  </div>
 </section>
 </main>
 
 <footer>
   <p>
-    Source code <a href="LICENSE">MIT</a>. Data
+    Source code MIT. Data
     <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
-    Built with <a href="https://pages.github.com/">GitHub Pages</a>.
   </p>
 </footer>
 
-<script src="viewer.js" defer></script>
+<script src="viewer.js"></script>
 </body>
 </html>
