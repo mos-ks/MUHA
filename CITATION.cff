@@ -26,23 +26,28 @@ repository-code: "https://github.com/mos-ks/MUHA"
 url: "https://mos-ks.github.io/MUHA/"
 abstract: >-
   AI-assisted annotation has turned large-scale labeling into a review
-  task, but annotators lack any signal for where a detector's
-  localization is actually unreliable. We surface a detector's
-  localization uncertainty as a color-coded visual cue in the annotation
-  interface. In a randomized controlled study with 120 participants
-  across 1,800 annotation trials on autonomous-driving images, the cue
-  reallocated annotator effort toward the model's least reliable boxes,
-  raising label quality by 0.70 mIoU %-points while making annotators
-  7.2% faster, with no measurable increase in cognitive load. The
-  findings establish localization uncertainty as a practical lever for
-  improving human-in-the-loop annotation wherever model-assisted review
-  involves spatial outputs.
+  task, in which annotators inspect a detector's predictions and decide
+  which ones to correct instead of drawing boxes from scratch. In object
+  detection, a box can be misplaced even when the detector is confident
+  about the object's class. Existing work on active learning uses model
+  uncertainty to decide which images reach an annotator, but not which
+  boxes to correct within an image. We displayed a detector's
+  localization uncertainty as a color-coded box border. In a randomized
+  controlled study, 120 participants completed 1,800 annotation trials
+  on autonomous-driving images. The cue reduced annotation time by 7.2%
+  and improved annotation quality by 0.70 points of mean Intersection
+  over Union (mIoU), without a measurable increase in extraneous
+  cognitive load. Participants saved time by editing fewer
+  low-uncertainty boxes, and they increased label quality by degrading
+  fewer accurate boxes (17.8% vs. 25.0% without the cue). Localization
+  uncertainty thus makes the review of object-detection annotations
+  faster and protects accurate boxes from unwarranted edits.
 keywords:
-  - data annotation
-  - human-AI decision-making
+  - AI-assisted data annotation
+  - human-AI interaction
   - localization uncertainty
-  - object detection
-  - autonomous driving
+  - computer vision
+  - spatial boundaries
 license: MIT
 # --- Will be filled in once the paper is accepted/published ---
 # doi: "10.xxxx/xxxxxx"

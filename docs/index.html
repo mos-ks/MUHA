@@ -45,12 +45,13 @@
     </nav>
 
     <div class="tldr">
-      <strong>TL;DR.</strong> Surfacing per-box <em>localization</em> uncertainty in the labeling
-      interface redirects annotator attention toward boxes the detector got
-      spatially wrong. Across 120 participants and 1,800 trials, this
-      yielded <strong>+0.70 mIoU %-points</strong> in label quality and a
-      <strong>7.2% speed-up</strong>, with both effects scaling with image
-      difficulty.
+      <strong>TL;DR.</strong> Showing a detector's per-box <em>localization</em>
+      uncertainty as a color-coded border helps annotators decide which boxes
+      to correct. Across 120 participants and 1,800 trials, the cue cut
+      annotation time by <strong>7.2%</strong> and raised label quality by
+      <strong>0.70 mIoU points</strong>. Annotators edited fewer
+      low-uncertainty boxes and degraded fewer accurate ones (17.8% vs. 25.0%
+      without the cue).
     </div>
   </div>
 </header>
@@ -61,37 +62,23 @@
   <h2>Abstract</h2>
   <p>
     AI-assisted annotation has turned large-scale labeling into a review
-    task. Instead of annotating from scratch, humans inspect
-    model-generated predictions and decide, object by object, where to
-    direct their bounded attention. Lacking any signal of where a
-    prediction is actually unreliable, annotators tend to focus on
-    objects that stand out visually. This creates a challenge for object
-    detection, where slightly misaligned bounding boxes can appear almost
-    identical to accurate ones, even when the model is highly uncertain
-    about the object's true boundaries. Furthermore, a detector can be
-    confident about an object's class while being uncertain about its
-    boundaries. Existing work uses model uncertainty to decide which
-    images reach an annotator and to signal confidence in an object's
-    class. However, it does not address how attention should be
-    allocated <em>within</em> an already labeled image to ensure accurate
-    object localization.
-  </p>
-  <p>
-    We surface a detector's localization uncertainty in an AI-assisted
-    annotation interface as a color-coded visual cue and explore its
-    effects on annotators. In a randomized controlled study, 120
-    participants completed 1,800 annotation trials on autonomous-driving
-    images. A box-level analysis shows that the cue successfully
-    reallocates effort. Participants focus their edits on the model's
-    least reliable boxes, reversing the pattern observed in the unguided
-    baseline, where annotators disproportionately adjust boxes that are
-    already well-placed. This reallocation improves both outcomes at
-    once, raising label quality by 0.70 points of mIoU while making
-    annotators 7.2% faster, with improvements concentrated on harder
-    images and no measurable increase in cognitive load. Localization
-    uncertainty is thus an effective interaction design lever wherever
-    bounded human attention must be allocated across model outputs whose
-    errors carry no perceptual signal. Code is available at
+    task, in which annotators inspect a detector's predictions and decide
+    which ones to correct instead of drawing boxes from scratch. In object
+    detection, a box can be misplaced even when the detector is confident
+    about the object's class. Existing work on active learning uses model
+    uncertainty to decide which images reach an annotator, but not which
+    boxes to correct within an image. We displayed a detector's localization
+    uncertainty as a color-coded box border. In a randomized controlled
+    study, 120 participants completed 1,800 annotation trials on
+    autonomous-driving images. The cue reduced annotation time by 7.2% and
+    improved annotation quality by 0.70 points of mean Intersection over
+    Union (mIoU), without a measurable increase in extraneous cognitive
+    load. Participants saved time by editing fewer low-uncertainty boxes,
+    and they increased label quality by degrading fewer accurate boxes
+    (17.8% vs. 25.0% without the cue). Localization uncertainty thus makes
+    the review of object-detection annotations faster and protects accurate
+    boxes from unwarranted edits.
+    Code is available at
     <a href="https://mos-ks.github.io/MUHA/">https://mos-ks.github.io/MUHA/</a>.
   </p>
 </section>
@@ -160,7 +147,7 @@
     <ul>
       <li><span class="dot kitti"></span> <strong>Original KITTI labels</strong> are the boxes that ship with the dataset. They are sometimes imprecise, missing for occluded/distant objects, or mis-labelled.</li>
       <li><span class="dot predictions"></span> <strong>Detector predictions</strong> come from the probabilistic EfficientDet-D0 model. Toggle <em>“Colour by uncertainty”</em> to map the per-coordinate aleatoric localization uncertainty onto the box border (blue = certain, red = uncertain).</li>
-      <li><span class="dot relabeled"></span> <strong>Re-annotated ground truth</strong> is the gold standard the three authors produced after independently re-labelling thirds of the experimental pool. It corrects 41 erroneous labels and adds 430 missed annotations.</li>
+      <li><span class="dot relabeled"></span> <strong>Re-annotated ground truth</strong> is the gold standard produced by three of the authors. Each re-labelled one third of the images, and the other two checked and corrected those labels. Of the 566 original boxes, it adjusts 494, removes 41 erroneous ones and adds 430 missed annotations, for 955 boxes in total.</li>
     </ul>
   </details>
 </section>
@@ -186,9 +173,9 @@
   <h2>Data &amp; code</h2>
   <ul class="resources">
     <li>
-      <strong>Labeling tool</strong> — a Streamlit app that participants
-      used in the study, with a <code>relabel_*</code> mode used by the
-      three authors to produce the re-annotated ground truth.
+      <strong>Labeling tool:</strong> the Streamlit app that participants
+      used in the study, with a <code>relabel</code> mode used by
+      three of the authors to produce the re-annotated ground truth.
       <a id="repo-link-2" href="#" target="_blank" rel="noopener">View on GitHub →</a>
     </li>
     <li>

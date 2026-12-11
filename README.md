@@ -73,13 +73,13 @@ BibTeX block below:
 The repository ships exactly the **97 images** that were shown to
 participants during the experiment and re-annotated by the authors.
 Re-annotation enlarged the original 566 KITTI bounding boxes into the
-**955-box gold standard** (Table S4 of the paper); the per-image KITTI-format
+**955-box gold standard** (Table 7, Appendix F of the paper); the per-image KITTI-format
 files in `data/relabeled_ground_truth/labels/` are the authors' gold
 standard, and `data/relabeled_ground_truth.txt` is the pred-paired form
 that also carries the model-side metadata (logits, aleatoric uncertainty,
 etc.).
 
-## Data licensing — please read
+## Data licensing: please read
 
 The KITTI images and original annotations under `data/ground_truth/` are
 **not the authors' work**. They are redistributed here under the KITTI
@@ -118,13 +118,13 @@ http://localhost:8501/?username=USER&password=PASS&PROLIFIC_PID=ID&treatment=TRE
 Append `&labeler=relabel` to enter the authors' relabeling pass. In that
 mode the per-participant 5-mid + 10-high uncertainty-bin sample is
 bypassed and the full set of images on disk is shown, which is how the
-authors produced the gold-standard annotations reported in Table S4.
+authors produced the gold-standard annotations reported in Table 7.
 
 ## Project page
 
 A static project page lives under [`docs/`](docs/) and is auto-deployed via
 GitHub Pages. It includes an interactive viewer that lets readers step
-through the 136 candidate images and compare:
+through the 97 experimental images and compare:
 
 1. **Original KITTI ground truth** (red dashed)
 2. **Detector predictions** (blue, colour-coded by uncertainty in the
@@ -138,7 +138,7 @@ Use the **Prev / Next** buttons or the keyboard `←` / `→` arrows to navigate
 The randomized controlled study was conducted on Prolific with N = 120
 participants and 1,800 annotation trials. Statistical analyses were carried
 out in **R 4.4.1** using `tidyverse`, `lme4`, `lmerTest`, and `coin`. See
-the *Statistical Analysis* section of the paper for the complete
+Section 4.6 (Analysis) of the paper for the complete
 specification.
 
 All analysis code and data live under [`analysis/`](analysis/):
@@ -150,7 +150,7 @@ Rscript analysis/Analysis.R       # Run from the repository root
 
 `Analysis.R` reads the trial- and box-level data from `analysis/00_data/`,
 prints every statistical result reported in the paper to the console, and
-writes the manuscript figures (Figures 1–3) to `analysis/01_figures/`.
+writes the result figures to `analysis/01_figures/`.
 
 ## Contact
 
